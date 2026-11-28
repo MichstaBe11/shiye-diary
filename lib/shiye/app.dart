@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_quill/flutter_quill.dart';
 import 'home_page.dart';
 import 'common.dart';
 
@@ -11,7 +12,10 @@ class ShiyeApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         locale: const Locale('zh', 'CN'),
         supportedLocales: const [Locale('zh', 'CN')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          FlutterQuillLocalizations.delegate,
+        ],
         theme: ThemeData(
           useMaterial3: true,
           scaffoldBackgroundColor: paper,

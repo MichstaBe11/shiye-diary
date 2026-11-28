@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -13,6 +14,7 @@ class DiarySettings extends StatefulWidget {
 }
 
 class _DiarySettingsState extends State<DiarySettings> {
+  final version = PackageInfo.fromPlatform().then((info) => info.version);
   bool busy = false;
   String status = '';
 
@@ -135,19 +137,23 @@ class _DiarySettingsState extends State<DiarySettings> {
               child: ListTile(
                   leading: const Icon(Icons.info_outline),
                   title: const Text('关于与开源许可'),
-                  subtitle: const Text('0.1.0 · 基于 Daily You 修改'),
-                  onTap: () => showAboutDialog(
-                          context: context,
-                          applicationName: '拾页日记',
-                          applicationVersion: '0.1.0 试用版',
-                          applicationLegalese:
-                              '基于 Daily You v2.7.1（Demizo 及贡献者）修改。\n这是独立修改版，并非 Daily You 官方应用。\n按 GNU GPL v3 分发，源代码随安装包提供。',
-                          children: [
-                            TextButton(
-                                onPressed: () => launchUrl(Uri.parse(
-                                    'https://github.com/Demizo/Daily_You')),
-                                child: const Text('查看原始开源项目'))
-                          ]))),
+                  subtitle: const Text('基于 Daily You 修改'),
+                  onTap: () async {
+                    final appVersion = await version;
+                    if (!context.mounted) return;
+                    showAboutDialog(
+                        context: context,
+                        applicationName: '拾页日记',
+                        applicationVersion: appVersion,
+                        applicationLegalese:
+                            '基于 Daily You v2.7.1（Demizo 及贡献者）修改。\n这是独立修改版，并非 Daily You 官方应用。\n按 GNU GPL v3 分发，源代码随安装包提供。',
+                        children: [
+                          TextButton(
+                              onPressed: () => launchUrl(Uri.parse(
+                                  'https://github.com/Demizo/Daily_You')),
+                              child: const Text('查看原始开源项目'))
+                        ]);
+                  })),
           const SizedBox(height: 12),
           const Text('初版备份总内容上限 100 MB。',
               style: TextStyle(color: muted, fontSize: 12)),

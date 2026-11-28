@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_quill/flutter_quill.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:daily_you/shiye_main.dart' as app;
 import 'package:daily_you/entries_database.dart';
@@ -33,8 +34,12 @@ void main() {
     await waitFor(tester, find.byType(DropdownButtonFormField<int>));
     await tester.enterText(
         find.byKey(const ValueKey('diaryTitle')), '阅读，是另一种旅行');
-    await tester.enterText(find.byKey(const ValueKey('diaryBody')),
-        '今天读到一句话：把注意力放回生活。\n记录阅读摘要，也记录自己的感悟。');
+    final body =
+        tester.widget<QuillEditor>(find.byType(QuillEditor)).controller;
+    const text = '今天读到一句话：把注意力放回生活。\n记录阅读摘要，也记录自己的感悟。';
+    body.replaceText(
+        0, 0, text, const TextSelection(baseOffset: 0, extentOffset: 8));
+    body.formatSelection(Attribute.bold);
     expect(
         tester
             .widget<TextField>(find.byKey(const ValueKey('diaryTitle')))
@@ -53,6 +58,8 @@ void main() {
     await waitFor(tester, find.text('最近的日记'));
     await waitFor(tester, find.text('阅读，是另一种旅行'));
     expect(find.text('阅读，是另一种旅行'), findsOneWidget);
+    expect((await db.searchEntries('注意力')).single.bodyDelta,
+        contains('"bold":true'));
     final search = find.byType(TextField);
     await tester.enterText(search, '注意力');
     await tester.pumpAndSettle(const Duration(seconds: 1));
@@ -79,8 +86,9 @@ void main() {
     await tester.tap(find.text('写一页'));
     await tester.pumpAndSettle();
     await waitFor(tester, find.byType(DropdownButtonFormField<int>));
-    await tester.enterText(find.byType(TextField).at(0), '还没写完的灵感');
-    await tester.enterText(find.byType(TextField).at(1), '一个属于自己的日记空间。');
+    await tester.enterText(find.byKey(const ValueKey('diaryTitle')), '还没写完的灵感');
+    tester.widget<QuillEditor>(find.byType(QuillEditor)).controller.replaceText(
+        0, 0, '一个属于自己的日记空间。', const TextSelection.collapsed(offset: 0));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.byTooltip('返回并保存'));
     await tester.pumpAndSettle();

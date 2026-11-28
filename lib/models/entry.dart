@@ -6,6 +6,7 @@ class EntryFields {
   static const List<String> values = [
     id,
     text,
+    bodyDelta,
     mood,
     timeCreate,
     timeModified,
@@ -18,6 +19,7 @@ class EntryFields {
   static const String isDraft = 'is_draft';
   static const String id = 'id';
   static const String text = 'text';
+  static const String bodyDelta = 'body_delta';
   static const String mood = 'mood';
   static const String timeCreate = 'time_create';
   static const String timeModified = 'time_modified';
@@ -26,6 +28,7 @@ class EntryFields {
 class Entry {
   final int? id;
   final String text;
+  final String? bodyDelta;
   final String title;
   final int? categoryId;
   final bool isDraft;
@@ -36,6 +39,7 @@ class Entry {
   const Entry({
     this.id,
     required this.text,
+    this.bodyDelta,
     this.title = '',
     this.categoryId,
     this.isDraft = false,
@@ -49,6 +53,7 @@ class Entry {
   Entry copy({
     int? id,
     String? text,
+    Object? bodyDelta = _unset,
     String? title,
     Object? categoryId = _unset,
     bool? isDraft,
@@ -59,6 +64,9 @@ class Entry {
       Entry(
         id: id ?? this.id,
         text: text ?? this.text,
+        bodyDelta: bodyDelta == _unset
+            ? (text == null || text == this.text ? this.bodyDelta : null)
+            : bodyDelta as String?,
         title: title ?? this.title,
         categoryId: categoryId == _unset ? this.categoryId : categoryId as int?,
         isDraft: isDraft ?? this.isDraft,
@@ -70,6 +78,7 @@ class Entry {
   static Entry fromJson(Map<String, Object?> json) => Entry(
         id: json[EntryFields.id] as int?,
         text: json[EntryFields.text] as String,
+        bodyDelta: json[EntryFields.bodyDelta] as String?,
         title: json[EntryFields.title] as String? ?? '',
         categoryId: json[EntryFields.categoryId] as int?,
         isDraft: json[EntryFields.isDraft] == 1,
@@ -81,6 +90,7 @@ class Entry {
   Map<String, Object?> toJson() => {
         EntryFields.id: id,
         EntryFields.text: text,
+        EntryFields.bodyDelta: bodyDelta,
         EntryFields.title: title,
         EntryFields.categoryId: categoryId,
         EntryFields.isDraft: isDraft ? 1 : 0,

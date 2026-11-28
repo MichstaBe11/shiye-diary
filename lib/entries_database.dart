@@ -3,6 +3,7 @@
 import 'dart:io';
 import 'dart:isolate';
 import 'package:daily_you/shiye/category.dart';
+import 'package:daily_you/shiye/models/layout.dart';
 import 'package:archive/archive_io.dart';
 import 'package:daily_you/config_provider.dart';
 import 'package:daily_you/file_bytes_cache.dart';
@@ -46,7 +47,7 @@ class EntriesDatabase {
     final dbPath = pathOverride ?? await getInternalDbPath();
 
     _database = await openDatabase(dbPath,
-        version: 4, onCreate: _createDB, onUpgrade: _onUpgrade);
+        version: 6, onCreate: _createDB, onUpgrade: _onUpgrade);
     return _database != null;
   }
 
@@ -62,6 +63,8 @@ CREATE TABLE $entriesTable (
 )
 ''');
     await _createCategories(db);
+    await _createLayoutColumns(db);
+    await _createBodyColumn(db);
     await db.execute('''
 CREATE TABLE $templatesTable (
   ${TemplatesFields.id} INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
@@ -147,6 +150,52 @@ DROP TABLE old_entries;
     ''');
     }
     if (oldVersion < 4) await _createCategories(db);
+    if (oldVersion < 5) await _createLayoutColumns(db);
+    if (oldVersion < 6) await _createBodyColumn(db);
+  }
+
+  Future<void> _createBodyColumn(Database db) => db.execute(
+      'ALTER TABLE $entriesTable ADD COLUMN ${EntryFields.bodyDelta} TEXT');
+
+  Future<void> _createLayoutColumns(Database db) async {
+    await db.execute('ALTER TABLE entries ADD COLUMN layout_json TEXT');
+    await db.execute('ALTER TABLE entries ADD COLUMN layout_background TEXT');
+  }
+
+  Future<Map<int, Map<String, Object?>>> getDiaryDesigns() async => {
+        for (final row in await _database!.query(entriesTable,
+            columns: ['id', 'layout_json', 'layout_background'],
+            where: 'layout_json IS NOT NULL OR layout_background IS NOT NULL'))
+          row['id'] as int: row,
+      };
+
+  Future<({String? layout, String? background})> getDiaryDesign(int id) async {
+    final rows = await _database!.query(entriesTable,
+        columns: ['layout_json', 'layout_background'],
+        where: 'id = ?',
+        whereArgs: [id]);
+    final row = rows.single;
+    return (
+      layout: row['layout_json'] as String?,
+      background: row['layout_background'] as String?
+    );
+  }
+
+  Future<void> saveDiaryDesign(
+      int id, String layout, String? background) async {
+    final old = await getDiaryDesign(id);
+    final changed = await _database!.update(
+        entriesTable, {'layout_json': layout, 'layout_background': background},
+        where: 'id = ?', whereArgs: [id]);
+    if (changed != 1) throw StateError('日记已不存在');
+    if (old.background != background) await _discardBackground(old.background);
+  }
+
+  Future<void> _discardBackground(String? name) async {
+    if (name == null) return;
+    try {
+      await deleteImg(name);
+    } catch (_) {/* The layout no longer references this file. */}
   }
 
   Future<void> _createCategories(Database db) async {
@@ -260,12 +309,16 @@ DROP TABLE old_entries;
   }
 
   Future<void> deleteDiary(int id) async {
+    final rows = await _database!.query(entriesTable,
+        columns: ['layout_background'], where: 'id = ?', whereArgs: [id]);
+    final background = rows.firstOrNull?['layout_background'] as String?;
     // Remove database records first; orphaned files are safer than broken entries.
     final images = await getImagesForEntry(id);
     await _database!.transaction((txn) async {
       await txn.delete(imagesTable, where: 'entry_id = ?', whereArgs: [id]);
       await txn.delete(entriesTable, where: 'id = ?', whereArgs: [id]);
     });
+    await _discardBackground(background);
     for (final image in images) {
       try {
         await deleteImg(image.imgPath);
@@ -415,12 +468,27 @@ DROP TABLE old_entries;
   Future<int> removeImg(EntryImage entryImage, {updateData = true}) async {
     final db = _database!;
 
-    // Remove from database
-    final removedId = await db.delete(
-      imagesTable,
-      where: '${EntryImageFields.id} = ?',
-      whereArgs: [entryImage.id],
-    );
+    final removedId = await db.transaction((txn) async {
+      if (entryImage.entryId != null) {
+        final rows = await txn.query(entriesTable,
+            columns: ['layout_json'],
+            where: 'id = ?',
+            whereArgs: [entryImage.entryId]);
+        final raw = rows.firstOrNull?['layout_json'] as String?;
+        if (raw != null) {
+          final layout = DiaryLayout.decode(raw);
+          layout.blocks
+              .removeWhere((b) => b.photo && b.value == entryImage.imgPath);
+          await txn.update(entriesTable, {'layout_json': layout.encode()},
+              where: 'id = ?', whereArgs: [entryImage.entryId]);
+        }
+      }
+      return txn.delete(
+        imagesTable,
+        where: '${EntryImageFields.id} = ?',
+        whereArgs: [entryImage.id],
+      );
+    });
     try {
       await deleteImg(entryImage.imgPath);
     } catch (_) {/* Unreferenced file only. */}
