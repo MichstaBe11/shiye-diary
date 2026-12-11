@@ -82,22 +82,24 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('给每一种想法\n留一个位置。',
-                              style: TextStyle(
+                          Text('给每一种想法\n留一个位置。',
+                              style: shiyeSerif.copyWith(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w600,
-                                  height: 1.4,
+                                  height: 1.5,
+                                  letterSpacing: 1,
                                   color: ink)),
                           const SizedBox(height: 12),
                           const Text('长按拖动调整顺序 · 点击分类查看日记',
-                              style: TextStyle(color: muted)),
+                              style: TextStyle(fontSize: 13, color: muted)),
                           const SizedBox(height: 20),
                           Card(
                               child: ListTile(
                                   leading: const Icon(Icons.inbox_outlined),
                                   title: const Text('未分类'),
                                   subtitle: Text('${counts[null] ?? 0} 篇日记'),
-                                  trailing: const Icon(Icons.chevron_right),
+                                  trailing: const Icon(Icons.chevron_right,
+                                      color: ShiyePalette.moss),
                                   onTap: () => widget.onSelect(null))),
                         ])),
                 onReorder: (oldIndex, newIndex) async {
@@ -124,8 +126,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     Card(
                         key: ValueKey(category.id),
                         child: ListTile(
-                          leading:
-                              const Icon(Icons.folder_outlined, color: ink),
+                          leading: const Icon(Icons.folder_outlined,
+                              color: ShiyePalette.moss),
                           title: Text(category.name),
                           subtitle: Text('${counts[category.id] ?? 0} 篇日记'),
                           onTap: () => widget.onSelect(category.id),

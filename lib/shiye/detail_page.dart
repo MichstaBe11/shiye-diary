@@ -185,24 +185,36 @@ class _DiaryDetailState extends State<DiaryDetail> {
                     const SizedBox(height: 16),
                     if (canvas == null) ...[
                       Text(diaryDate(entry.timeCreate),
-                          style: const TextStyle(color: muted, fontSize: 13)),
+                          style: shiyeSerif.copyWith(
+                              color: muted,
+                              fontSize: 13,
+                              letterSpacing: 1)),
                       const SizedBox(height: 18),
                       SelectableText(entry.title.isEmpty ? '无题' : entry.title,
-                          style: const TextStyle(
+                          style: shiyeSerif.copyWith(
                               fontSize: 28,
                               height: 1.5,
                               fontWeight: FontWeight.w600,
+                              letterSpacing: .5,
                               color: ink)),
                       const SizedBox(height: 12),
                     ],
                     Align(
                         alignment: Alignment.centerLeft,
                         child: Chip(
-                            label: Text(category),
-                            avatar:
-                                const Icon(Icons.folder_outlined, size: 16))),
+                            label: Text(category,
+                                style: const TextStyle(
+                                    fontSize: 12, color: ink)),
+                            backgroundColor: ShiyePalette.tint,
+                            side: BorderSide.none,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                    ShiyeRadius.chip)),
+                            avatar: const Icon(Icons.folder_outlined,
+                                size: 15, color: ShiyePalette.moss))),
                     if (entry.isDraft)
-                      const Text('草稿 · 可继续编辑', style: TextStyle(color: muted)),
+                      const Text('草稿 · 可继续编辑',
+                          style: TextStyle(fontSize: 12, color: ShiyePalette.seal)),
                     const SizedBox(height: 20),
                     if (canvas != null)
                       LayoutBuilder(builder: (context, constraints) {
@@ -220,7 +232,10 @@ class _DiaryDetailState extends State<DiaryDetail> {
                           children: [
                             for (final paragraph in diaryParagraphs(
                                 entry,
-                                const TextStyle(fontSize: 17, height: 1.9),
+                                const TextStyle(
+                                    fontSize: 16.5,
+                                    height: 1.95,
+                                    color: ShiyePalette.text),
                                 TextAlign.left))
                               Text.rich(paragraph.text,
                                   textAlign: paragraph.align),
@@ -232,7 +247,7 @@ class _DiaryDetailState extends State<DiaryDetail> {
                         Padding(
                             padding: const EdgeInsets.only(bottom: 14),
                             child: ClipRRect(
-                                borderRadius: BorderRadius.circular(18),
+                                borderRadius: BorderRadius.circular(10),
                                 child: InkWell(
                                     onTap: () => openPhotos(context, images, i),
                                     child: LocalImageLoader(

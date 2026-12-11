@@ -93,13 +93,17 @@ class _DiarySettingsState extends State<DiarySettings> {
         body: ListView(padding: const EdgeInsets.all(22), children: [
           const Icon(Icons.auto_stories, size: 56, color: ink),
           const SizedBox(height: 12),
-          const Text('拾页日记',
+          Text('拾页日记',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontSize: 27, color: ink, fontWeight: FontWeight.w600)),
+              style: shiyeSerif.copyWith(
+                  fontSize: 27,
+                  letterSpacing: 2,
+                  color: ink,
+                  fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
           const Text('把日子过成值得翻阅的书。',
-              textAlign: TextAlign.center, style: TextStyle(color: muted)),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: muted)),
           const SizedBox(height: 30),
           Card(
               child: Column(children: [
@@ -123,15 +127,19 @@ class _DiarySettingsState extends State<DiarySettings> {
                 child: Column(children: [
                   const LinearProgressIndicator(),
                   const SizedBox(height: 12),
-                  Text(status)
+                  Text(status,
+                      style: const TextStyle(fontSize: 13, color: muted))
                 ])),
-          const SizedBox(height: 16),
-          const Text('只留在你的手机',
-              style: TextStyle(
-                  fontSize: 17, fontWeight: FontWeight.w600, color: ink)),
+          const SizedBox(height: 24),
+          Text('只留在你的手机',
+              style: shiyeSerif.copyWith(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1,
+                  color: ink)),
           const SizedBox(height: 10),
           const Text('不需要账号，日记和照片保存在本机。卸载应用会清除本机内容，请定期导出备份。备份未加密，建议保存在自己的安全位置。',
-              style: TextStyle(color: muted, height: 1.7)),
+              style: TextStyle(fontSize: 13, color: muted, height: 1.8)),
           const SizedBox(height: 24),
           Card(
               child: ListTile(

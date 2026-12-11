@@ -3,10 +3,13 @@ import 'package:intl/intl.dart';
 import '../entries_database.dart';
 import '../models/image.dart';
 import '../widgets/local_image_loader.dart';
+import 'theme.dart';
 
-const ink = Color(0xff304f41);
-const paper = Color(0xfff7f6f1);
-const muted = Color(0xff777d73);
+export 'theme.dart';
+
+const ink = ShiyePalette.ink;
+const paper = ShiyePalette.paper;
+const muted = ShiyePalette.muted;
 
 String diaryDate(DateTime date) =>
     DateFormat('yyyy年M月d日 · EEEE', 'zh_CN').format(date);
@@ -20,6 +23,18 @@ Future<bool> confirm(
     await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
+              backgroundColor: ShiyePalette.surface,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(ShiyeRadius.dialog),
+                  side: const BorderSide(color: ShiyePalette.line)),
+              titleTextStyle: shiyeSerif.copyWith(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w600,
+                  color: ShiyePalette.ink),
+              contentTextStyle:
+                  const TextStyle(fontSize: 14, height: 1.7, color: ShiyePalette.muted),
               title: Text(title),
               content: Text(message),
               actions: [
@@ -43,6 +58,16 @@ Future<int?> categoryDialog(BuildContext context,
       context: context,
       builder: (context) => StatefulBuilder(
             builder: (context, update) => AlertDialog(
+              backgroundColor: ShiyePalette.surface,
+              surfaceTintColor: Colors.transparent,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(ShiyeRadius.dialog),
+                  side: const BorderSide(color: ShiyePalette.line)),
+              titleTextStyle: shiyeSerif.copyWith(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w600,
+                  color: ShiyePalette.ink),
               title: Text(id == null ? '新建分类' : '重命名分类'),
               content: Form(
                   key: form,

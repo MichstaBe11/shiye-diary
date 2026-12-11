@@ -278,7 +278,7 @@ class DiaryCanvas extends CustomPainter {
       }
       if (i == selected) {
         final border = Paint()
-          ..color = const Color(0xff1d74cc)
+          ..color = const Color(0xffa94a36)
           ..strokeWidth = 1.6
           ..style = PaintingStyle.stroke;
         canvas.drawRect(rect, border);

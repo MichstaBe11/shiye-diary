@@ -298,7 +298,8 @@ class _DiaryEditorState extends State<DiaryEditor> with WidgetsBindingObserver {
                       : widget.entry == null
                           ? '写下这一页'
                           : '编辑日记',
-                  style: const TextStyle(fontSize: 18)),
+                  style: shiyeSerif.copyWith(
+                      fontSize: 18, fontWeight: FontWeight.w600, color: ink)),
               actions: [
                 if (entry != null && !widget.bodyOnly)
                   IconButton(
@@ -335,8 +336,13 @@ class _DiaryEditorState extends State<DiaryEditor> with WidgetsBindingObserver {
                                           padding: EdgeInsets.zero),
                                       icon: const Icon(
                                           Icons.calendar_today_outlined,
-                                          size: 16),
-                                      label: Text(diaryDate(date))),
+                                          size: 15,
+                                          color: ShiyePalette.moss),
+                                      label: Text(diaryDate(date),
+                                          style: shiyeSerif.copyWith(
+                                              fontSize: 13,
+                                              letterSpacing: .6,
+                                              color: muted))),
                                   const SizedBox(height: 6),
                                   TextField(
                                       key: const ValueKey('diaryTitle'),
@@ -344,15 +350,24 @@ class _DiaryEditorState extends State<DiaryEditor> with WidgetsBindingObserver {
                                       enabled: !busy,
                                       maxLength: 120,
                                       maxLines: null,
-                                      style: const TextStyle(
-                                          fontSize: 26,
+                                      style: shiyeSerif.copyWith(
+                                          fontSize: 27,
                                           fontWeight: FontWeight.w600,
-                                          height: 1.4),
-                                      decoration: const InputDecoration(
+                                          letterSpacing: .5,
+                                          height: 1.45,
+                                          color: ink),
+                                      decoration: InputDecoration(
                                           hintText: '给这一页起个名字',
+                                          hintStyle: shiyeSerif.copyWith(
+                                              fontSize: 27,
+                                              fontWeight: FontWeight.w600,
+                                              color: ShiyePalette.moss),
                                           filled: false,
                                           counterText: '',
-                                          contentPadding: EdgeInsets.zero)),
+                                          contentPadding: EdgeInsets.zero,
+                                          border: InputBorder.none,
+                                          enabledBorder: InputBorder.none,
+                                          focusedBorder: InputBorder.none)),
                                   const SizedBox(height: 20),
                                   Row(children: [
                                     Expanded(
@@ -425,7 +440,7 @@ class _DiaryEditorState extends State<DiaryEditor> with WidgetsBindingObserver {
                                                       child: ClipRRect(
                                                           borderRadius:
                                                               BorderRadius
-                                                                  .circular(14),
+                                                                  .circular(8),
                                                           child: InkWell(
                                                               onTap: () =>
                                                                   openPhotos(
@@ -477,7 +492,7 @@ class _DiaryEditorState extends State<DiaryEditor> with WidgetsBindingObserver {
                                   const SizedBox(height: 12),
                                   Row(children: [
                                     const Icon(Icons.check_circle_outline,
-                                        size: 14, color: muted),
+                                        size: 14, color: ShiyePalette.moss),
                                     const SizedBox(width: 6),
                                     Expanded(
                                         child: Text(status,
@@ -519,8 +534,9 @@ class _DiaryEditorState extends State<DiaryEditor> with WidgetsBindingObserver {
   }
 
   Widget bodyToolbar() => Material(
-        color: Theme.of(context).colorScheme.surface,
-        elevation: 5,
+        color: ShiyePalette.surface,
+        elevation: 0,
+        shape: const Border(top: BorderSide(color: ShiyePalette.line)),
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: ListenableBuilder(

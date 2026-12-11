@@ -403,7 +403,7 @@ class _LayoutPageState extends State<LayoutPage> {
                       decoration: BoxDecoration(
                         color: Color(value),
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.black26),
+                        border: Border.all(color: ShiyePalette.line),
                       ),
                       child: value == current
                           ? Icon(Icons.check,
@@ -786,8 +786,10 @@ class _LayoutPageState extends State<LayoutPage> {
                 child: AbsorbPointer(
                   absorbing: busy,
                   child: Material(
-                    color: Theme.of(context).colorScheme.surface,
-                    elevation: 5,
+                    color: ShiyePalette.surface,
+                    elevation: 0,
+                    shape: const Border(
+                        top: BorderSide(color: ShiyePalette.line)),
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                       controls(),
                       SingleChildScrollView(

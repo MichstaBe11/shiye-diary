@@ -155,82 +155,97 @@ class _JournalHomeState extends State<JournalHome> {
             child: CustomScrollView(slivers: [
               SliverToBoxAdapter(
                   child: Padding(
-                      padding: const EdgeInsets.fromLTRB(22, 24, 22, 8),
+                      padding: const EdgeInsets.fromLTRB(24, 30, 24, 0),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  const Expanded(
-                                      child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                        Text('拾页',
-                                            style: TextStyle(
-                                                fontSize: 36,
-                                                fontWeight: FontWeight.w700,
-                                                color: ink,
-                                                letterSpacing: 3)),
-                                        SizedBox(height: 6),
-                                        Text('收好今天，也收好每个念头。',
-                                            style: TextStyle(
-                                                fontSize: 13, color: muted)),
-                                      ])),
-                                  Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 9),
-                                      decoration: BoxDecoration(
-                                          color: const Color(0xffe9eee4),
-                                          borderRadius:
-                                              BorderRadius.circular(16)),
-                                      child: Column(children: [
-                                        Text(
-                                            DateFormat('dd')
-                                                .format(DateTime.now()),
-                                            style: const TextStyle(
-                                                fontSize: 24,
-                                                color: ink,
-                                                fontWeight: FontWeight.w600)),
-                                        Text(
-                                            DateFormat('M月 EEE', 'zh_CN')
-                                                .format(DateTime.now()),
-                                            style: const TextStyle(
-                                                fontSize: 11, color: ink))
-                                      ])),
-                                ]),
-                            const SizedBox(height: 24),
-                            Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.all(18),
-                                decoration: BoxDecoration(
-                                    color: const Color(0xffe9eee4),
-                                    borderRadius: BorderRadius.circular(20)),
-                                child: Row(children: [
-                                  const Icon(Icons.eco_outlined,
-                                      size: 34, color: ink),
-                                  const SizedBox(width: 14),
                                   Expanded(
                                       child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                        Text('已收集 $total 页生活',
-                                            style: const TextStyle(
-                                                fontSize: 17,
+                                        Text('拾页',
+                                            style: shiyeSerif.copyWith(
+                                                fontSize: 34,
                                                 fontWeight: FontWeight.w600,
-                                                color: ink)),
-                                        const SizedBox(height: 4),
+                                                color: ink,
+                                                letterSpacing: 4)),
+                                        const SizedBox(height: 7),
+                                        const Text('收好今天，也收好每个念头。',
+                                            style: TextStyle(
+                                                fontSize: 13,
+                                                letterSpacing: .4,
+                                                color: muted)),
+                                      ])),
+                                  Container(
+                                      width: 60,
+                                      height: 66,
+                                      decoration: BoxDecoration(
+                                          color: ShiyePalette.surface,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          border: Border.all(
+                                              color: ShiyePalette.line)),
+                                      child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
                                         Text(
-                                            today == 0
-                                                ? '今天的故事，等你落笔。'
-                                                : '今天留下了 $today 页，真好。',
+                                            DateFormat('dd')
+                                                .format(DateTime.now()),
+                                            style: shiyeSerif.copyWith(
+                                                fontSize: 25,
+                                                height: 1.1,
+                                                color: ink,
+                                                fontWeight: FontWeight.w600)),
+                                        Container(
+                                            width: 18,
+                                            height: 1.5,
+                                            margin: const EdgeInsets.symmetric(
+                                                vertical: 4),
+                                            color: ShiyePalette.seal),
+                                        Text(
+                                            DateFormat('M月 EEE', 'zh_CN')
+                                                .format(DateTime.now()),
                                             style: const TextStyle(
-                                                fontSize: 12, color: muted)),
-                                      ]))
-                                ])),
-                            const SizedBox(height: 20),
+                                                fontSize: 10, color: muted)),
+                                      ])),
+                                ]),
+                            shiyeRule(top: 22, bottom: 18),
+                            Row(children: [
+                              Container(
+                                  width: 38,
+                                  height: 38,
+                                  decoration: BoxDecoration(
+                                      color: ShiyePalette.tint,
+                                      borderRadius:
+                                          BorderRadius.circular(10)),
+                                  child: const Icon(Icons.eco_outlined,
+                                      size: 20, color: ink)),
+                              const SizedBox(width: 13),
+                              Expanded(
+                                  child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                    Text('已收集 $total 页生活',
+                                        style: shiyeSerif.copyWith(
+                                            fontSize: 17,
+                                            fontWeight: FontWeight.w600,
+                                            color: ink)),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                        today == 0
+                                            ? '今天的故事，等你落笔。'
+                                            : '今天留下了 $today 页，真好。',
+                                        style: const TextStyle(
+                                            fontSize: 12, color: muted)),
+                                  ]))
+                            ]),
+                            shiyeRule(top: 20, bottom: 18),
                             TextField(
                                 controller: search,
                                 onChanged: (_) {
@@ -272,16 +287,17 @@ class _JournalHomeState extends State<JournalHome> {
                             Row(children: [
                               Text(
                                   search.text.trim().isEmpty ? '最近的日记' : '搜索结果',
-                                  style: const TextStyle(
+                                  style: shiyeSerif.copyWith(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w600,
+                                      letterSpacing: 1,
                                       color: ink)),
                               const Spacer(),
                               Text('${entries.length} 篇',
                                   style: const TextStyle(
                                       fontSize: 12, color: muted))
                             ]),
-                            const SizedBox(height: 12),
+                            shiyeRule(top: 12, bottom: 12),
                           ]))),
               if (loading)
                 const SliverToBoxAdapter(
@@ -297,16 +313,20 @@ class _JournalHomeState extends State<JournalHome> {
                         padding: const EdgeInsets.all(36),
                         child: Column(children: [
                           const Icon(Icons.menu_book_outlined,
-                              size: 56, color: ink),
+                              size: 52, color: ShiyePalette.moss),
                           const SizedBox(height: 16),
                           Text(search.text.isEmpty ? '这一页，留给你。' : '没有找到相关日记',
-                              style: const TextStyle(fontSize: 20, color: ink)),
+                              style: shiyeSerif.copyWith(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
+                                  color: ink)),
                           const SizedBox(height: 10),
                           Text(
                               search.text.isEmpty
                                   ? '写一段文字，或收藏一张照片。'
                                   : '试试其他关键词，或切换到“全部”。',
-                              style: const TextStyle(color: muted)),
+                              style: const TextStyle(
+                                  fontSize: 13, height: 1.7, color: muted)),
                           const SizedBox(height: 18),
                           if (search.text.isEmpty)
                             OutlinedButton(
@@ -315,7 +335,7 @@ class _JournalHomeState extends State<JournalHome> {
                         ])))
               else
                 SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 22),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     sliver: SliverList.builder(
                         itemCount: entries.length,
                         itemBuilder: (_, index) => entryCard(entries[index]))),
@@ -330,12 +350,18 @@ class _JournalHomeState extends State<JournalHome> {
           selected: active,
           showCheckmark: false,
           onSelected: (_) => onTap(),
-          side: BorderSide.none,
+          side: active
+              ? BorderSide.none
+              : const BorderSide(color: ShiyePalette.line),
           selectedColor: ink,
-          backgroundColor: Colors.white,
-          labelStyle: TextStyle(color: active ? Colors.white : muted),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))));
+          backgroundColor: ShiyePalette.surface,
+          labelStyle: TextStyle(
+              fontSize: 13,
+              letterSpacing: .3,
+              color: active ? ShiyePalette.surface : muted),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(ShiyeRadius.chip))));
 
   Widget entryCard(Entry entry) {
     final category =
@@ -347,13 +373,19 @@ class _JournalHomeState extends State<JournalHome> {
         child: InkWell(
             onTap: () => open(entry),
             child: Padding(
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(children: [
                         Text(DateFormat('MM.dd').format(entry.timeCreate),
-                            style: const TextStyle(color: muted, fontSize: 12)),
+                            style: shiyeSerif.copyWith(
+                                color: ShiyePalette.moss,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 1)),
+                        const SizedBox(width: 10),
+                        Container(width: 1, height: 11, color: ShiyePalette.line),
                         const SizedBox(width: 10),
                         Expanded(
                             child: Text(category,
@@ -363,9 +395,11 @@ class _JournalHomeState extends State<JournalHome> {
                         if (entry.isDraft)
                           const Text('草稿',
                               style: TextStyle(
-                                  fontSize: 11, color: Color(0xff98673b))),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: ShiyePalette.seal)),
                       ]),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       Text(
                           entry.title.isEmpty
                               ? (entry.text.trim().isEmpty
@@ -374,11 +408,12 @@ class _JournalHomeState extends State<JournalHome> {
                               : entry.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 19,
+                          style: shiyeSerif.copyWith(
+                              fontSize: 20,
                               fontWeight: FontWeight.w600,
                               height: 1.5,
-                              color: Color(0xff2d382f))),
+                              letterSpacing: .3,
+                              color: ShiyePalette.text)),
                       if (entry.text.trim().isNotEmpty)
                         Padding(
                             padding: const EdgeInsets.only(top: 8),
@@ -386,12 +421,12 @@ class _JournalHomeState extends State<JournalHome> {
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                    fontSize: 14, height: 1.7, color: muted))),
+                                    fontSize: 14, height: 1.75, color: muted))),
                       if (images.isNotEmpty)
                         Padding(
                             padding: const EdgeInsets.only(top: 14),
                             child: SizedBox(
-                                height: 100,
+                                height: 96,
                                 child: Row(children: [
                                   for (final image in images.take(3))
                                     Expanded(
@@ -400,7 +435,7 @@ class _JournalHomeState extends State<JournalHome> {
                                                 const EdgeInsets.only(right: 6),
                                             child: ClipRRect(
                                                 borderRadius:
-                                                    BorderRadius.circular(10),
+                                                    BorderRadius.circular(8),
                                                 child: LocalImageLoader(
                                                     imagePath:
                                                         image.imgPath)))),
