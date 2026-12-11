@@ -1,7 +1,7 @@
 name: daily_you
 description: 拾页日记 — 基于 Daily You 的中文分类日记
 publish_to: 'none'
-version: 0.2.3+5
+version: 0.2.4+6
 
 environment:
   sdk: '>=3.0.0'

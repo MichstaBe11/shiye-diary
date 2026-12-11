@@ -1,4 +1,4 @@
-# 拾页日记 0.2.3
+# 拾页日记 0.2.4
 
 一个只面向 Android 的中文本地日记初版。基于 [Daily You v2.7.1](https://github.com/Demizo/Daily_You/tree/v2.7.1) 修改，原作者为 Demizo 及贡献者。这是独立修改版，并非 Daily You 官方应用。沿用 GNU GPL v3，完整许可证见 `LICENSE.txt`，上游项目介绍见 [原始 README](README_UPSTREAM.md)。
 

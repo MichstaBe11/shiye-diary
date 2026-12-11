@@ -10,7 +10,7 @@
 > 不需要会员、不需要登录、不收集信息。<br>
 > 在这里，每一页都是你的，每一天都值得被记录。
 
-📱 [直接下载 Android APK](https://github.com/MichstaBe11/shiye-diary/releases/download/v0.2.3/shiye-diary-0.2.3.apk) | 🌟 开源可自定义 | 🔒 本地保存更安心
+📱 [直接下载 Android APK](https://github.com/MichstaBe11/shiye-diary/releases/download/v0.2.4/shiye-diary-0.2.4.apk) | 🌟 开源可自定义 | 🔒 本地保存更安心
 
 ## 拾页日记 · 一个顺手就用的日记本
 
@@ -79,7 +79,7 @@
 
 **系统要求：** Android 6.0 或更新版本。安装包使用开发签名。
 
-**直接下载：** [Android APK（v0.2.3）](https://github.com/MichstaBe11/shiye-diary/releases/download/v0.2.3/shiye-diary-0.2.3.apk)
+**直接下载：** [Android APK（v0.2.4）](https://github.com/MichstaBe11/shiye-diary/releases/download/v0.2.4/shiye-diary-0.2.4.apk)
 
 **从源码构建：** 使用 Flutter 3.29.3 和 JDK 21，详见[开发说明](README_SHIYE.md)。
 
